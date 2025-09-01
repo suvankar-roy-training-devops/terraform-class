@@ -6,7 +6,7 @@ resource "aws_instance" "nss_web_app-1" {
   key_name               = "nss-key"
   availability_zone      = var.availability_zones[0]
   subnet_id              = aws_subnet.public_subnets[0].id
-  vpc_security_group_ids = [aws_security_group.application-sg.id]
+  vpc_security_group_ids = [aws_security_group.application_sg.id]
 
   # Root volume (50 GB, gp3, encrypted with default KMS key)
   root_block_device {
@@ -39,7 +39,7 @@ resource "aws_instance" "nss_web_app-2" {
   key_name               = aws_key_pair.nss_key.key_name
   availability_zone      = var.availability_zones[1]
   subnet_id              = aws_subnet.public_subnets[1].id
-  vpc_security_group_ids = [aws_security_group.application-sg.id]
+  vpc_security_group_ids = [aws_security_group.application_sg.id]
 
   # Root volume (50 GB, gp3, encrypted with default KMS key)
   root_block_device {
